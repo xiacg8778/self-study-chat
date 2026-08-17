@@ -1,0 +1,12 @@
+{
+  "schema_version": "profile@1.0.0",
+  "student_id": "",
+  "nickname": "",
+  "grade": "",
+  "subjects": [],
+  "created_at": "",
+  "updated_at": "",
+  "learning_style": {},
+  "notes": "",
+  "_template_note": "本文件为通用版空画像模板。将本文件复制为 profile.json 并填写，或直接在专家会话中分轮采集（推荐，采集规则见 10_内核_自学Agent基座.md）。字段说明：student_id 学生ID（如 stu-001）；nickname 昵称（必填，用于创建资料库团队空间「{昵称}-学习」）；grade 年级（如 二年级）；subjects 学科数组；learning_style 学习风格对象（专注特点/难题反应/兴趣点/可用时间等）；notes 备注。created_at/updated_at 由系统写入 RFC 3339 时间戳。"
+}

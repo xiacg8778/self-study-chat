@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "course_id": "course-20260813-kp-6cb31f52",
+    "schema_name": "openmaic-course",
+    "schema_version": "openmaic-course@1.1.0",
+    "date": "2026-08-13",
+    "subject": "数学",
+    "grade": "四年级",
+    "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70"
+  },
+  "target_kp": {
+    "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+    "kp_name": "同分母分数加法",
+    "goal_level": "L3"
+  },
+  "chain_position": {
+    "prerequisite": {
+      "kp_id": "kp-a151b822-a6ba-4611-b16e-16836a333c9f",
+      "kp_name": "分数的意义",
+      "level": "L3",
+      "evidence_status": "初步判断",
+      "evidence_note": "已复述分数意义并独立答对 2 道同类基础题"
+    },
+    "current": {
+      "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+      "kp_name": "同分母分数加法"
+    },
+    "next": null
+  },
+  "explanations": [
+    {
+      "mode": "analogy",
+      "steps": [
+        "把同分母分数加法比作同一个披萨切块后拼起来",
+        "强调分母不变，只把分子相加"
+      ],
+      "example": "1/4 + 2/4 = 3/4，像 1 块加 2 块等于 3 块，披萨仍然被平均切成 4 块。",
+      "retell_prompt": "用你自己的话说说，为什么同分母分数相加时分母不变？"
+    }
+  ],
+  "interactions": {
+    "questions": [
+      "2/5 加 1/5，结果的分母是几？为什么？"
+    ],
+    "hints": "先问孩子分母表示什么，不直接给答案。",
+    "practice": {
+      "question": "3/8 + 2/8 = ?",
+      "answer_reference": "5/8"
+    }
+  },
+  "mastery_check": {
+    "checkpoints": [
+      {
+        "checkpoint_id": "cp-01",
+        "position": "after_explanation",
+        "question_type": "retell",
+        "question": "用自己的话说说同分母分数加法的规则。",
+        "answer_reference": null
+      },
+      {
+        "checkpoint_id": "cp-02",
+        "position": "key_step",
+        "question_type": "thinking",
+        "question": "第一步先想什么？",
+        "answer_reference": "先确认两个分数的分母是否相同。"
+      },
+      {
+        "checkpoint_id": "cp-03",
+        "position": "end_kp",
+        "question_type": "basic",
+        "question": "4/9 + 3/9 = ?",
+        "answer_reference": "7/9"
+      }
+    ],
+    "question_types": [
+      "retell",
+      "thinking",
+      "basic"
+    ],
+    "evidence_fields": [
+      "answer_quote",
+      "retell_points",
+      "hint_count",
+      "independent"
+    ]
+  },
+  "evidence_callback": {
+    "target": "kernel",
+    "payload_template": {
+      "contract_version": "C2.1",
+      "module_id": "openmaic_runtime",
+      "module_version": "1.1.0",
+      "schema_name": "learning-unit-result",
+      "schema_version": "learning-unit-result@1.0.0",
+      "result_id": "result-openmaic-001",
+      "assessment_type": "knowledge",
+      "learner_id": "learner-anon-001",
+      "day_id": "day-2026-08-13",
+      "unit_id": "unit-fractions-001",
+      "session_id": "session-openmaic-001",
+      "activity_id": "activity-openmaic-001",
+      "evidence_id": "evidence-openmaic-001",
+      "occurred_at": null,
+      "recorded_at": null,
+      "status": "draft",
+      "data_quality": {
+        "status": "unverified",
+        "issues": [
+          "运行时尚未产生学习证据"
+        ]
+      },
+      "source_refs": [
+        "course:course-20260813-kp-6cb31f52"
+      ],
+      "idempotency_key": "openmaic:session-openmaic-001:activity-openmaic-001:attempt-1",
+      "supersedes_id": null,
+      "revision": 1,
+      "course_id": "course-20260813-kp-6cb31f52",
+      "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+      "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+      "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+      "completion": {
+        "started_at": null,
+        "finished_at": null,
+        "duration_seconds": null,
+        "completed": false
+      },
+      "mastery_check": [],
+      "information_gaps": [
+        "暂无作答证据",
+        "暂无复述证据"
+      ]
+    },
+    "note": "payload_template 是运输模板，不是合法的 LearningUnitResult 实例。OpenMAIC 填充后只提交 candidate 给内核；内核复用原始 mastery_check 证据，必要时由 23 最小补测，再归一为 schemas/learning-unit-result.schema.json 的 knowledge 结果。"
+  }
+}

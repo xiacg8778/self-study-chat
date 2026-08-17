@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/jiwa/runtime-contract.schema.json",
+  "title": "Runtime Contract C2.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "schema_name",
+    "schema_version",
+    "schemas",
+    "assessment_types",
+    "close_sequence",
+    "routes",
+    "decision_envelope",
+    "report_reference"
+  ],
+  "properties": {
+    "contract_version": {"const": "C2.1"},
+    "schema_name": {"const": "runtime-contract"},
+    "schema_version": {"const": "runtime-contract@1.0.0"},
+    "schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["learning_unit_result", "openmaic_course"],
+      "properties": {
+        "learning_unit_result": {"type": "string", "minLength": 1},
+        "openmaic_course": {"type": "string", "minLength": 1}
+      }
+    },
+    "assessment_types": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knowledge", "writing", "habit", "reading_process"],
+      "properties": {
+        "knowledge": {"$ref": "#/$defs/knowledgeAssessment"},
+        "writing": {"$ref": "#/$defs/processAssessment"},
+        "habit": {"$ref": "#/$defs/processAssessment"},
+        "reading_process": {"$ref": "#/$defs/processAssessment"}
+      }
+    },
+    "close_sequence": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {"const": "collect_evidence"},
+        {"const": "append_evidence"},
+        {"const": "project_snapshot"},
+        {"const": "prepare_analysis_summary"},
+        {"const": "issue_decision_envelope"},
+        {"const": "finalize_reports"}
+      ]
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "knowledge_completion",
+        "process_completion",
+        "openmaic_completion",
+        "wrong_answer_analysis",
+        "structure_test_request",
+        "stage_assessment_external_evidence"
+      ],
+      "properties": {
+        "knowledge_completion": {"$ref": "#/$defs/route"},
+        "process_completion": {"$ref": "#/$defs/route"},
+        "openmaic_completion": {"$ref": "#/$defs/route"},
+        "wrong_answer_analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode_a", "mode_b"],
+          "properties": {
+            "mode_a": {"$ref": "#/$defs/route"},
+            "mode_b": {"$ref": "#/$defs/route"}
+          }
+        },
+        "structure_test_request": {"$ref": "#/$defs/route"},
+        "stage_assessment_external_evidence": {"$ref": "#/$defs/route"}
+      }
+    },
+    "decision_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "required_fields"],
+      "properties": {
+        "owner": {"const": "kernel"},
+        "required_fields": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"type": "string"},
+          "allOf": [
+            {"contains": {"const": "envelope_id"}},
+            {"contains": {"const": "unit_id"}},
+            {"contains": {"const": "assessment_type"}}
+          ]
+        }
+      }
+    },
+    "report_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_field", "must_equal"],
+      "properties": {
+        "required_field": {"const": "source_envelope_id"},
+        "must_equal": {"const": "decision_envelope.envelope_id"}
+      }
+    }
+  },
+  "$defs": {
+    "route": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "knowledgeAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uses_mastery_level", "requires", "forbids"],
+      "properties": {
+        "uses_mastery_level": {"const": true},
+        "requires": {
+          "type": "array",
+          "allOf": [
+            {"contains": {"const": "mastery_level"}},
+            {"contains": {"const": "evidence_status"}}
+          ],
+          "items": {"type": "string"}
+        },
+        "forbids": {
+          "type": "array",
+          "contains": {"const": "process_state"},
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "processAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uses_mastery_level", "requires", "forbids"],
+      "properties": {
+        "uses_mastery_level": {"const": false},
+        "requires": {
+          "type": "array",
+          "contains": {"const": "process_state"},
+          "items": {"type": "string"}
+        },
+        "forbids": {
+          "type": "array",
+          "items": {"type": "string"},
+          "allOf": [
+            {"contains": {"const": "mastery_level"}},
+            {"contains": {"const": "evidence_status"}}
+          ]
+        }
+      }
+    }
+  }
+}

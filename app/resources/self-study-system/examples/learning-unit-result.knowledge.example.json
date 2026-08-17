@@ -1,0 +1,76 @@
+{
+  "contract_version": "C2.1",
+  "schema_name": "learning-unit-result",
+  "schema_version": "learning-unit-result@1.0.0",
+  "result_id": "lur.knowledge.20260813.001",
+  "unit_id": "unit.math.fraction.20260813.001",
+  "learner_id": "learner.child_a",
+  "learning_object_id": "math.fraction.equivalent_fraction",
+  "assessment_type": "knowledge",
+  "status": "candidate",
+  "data_quality": {
+    "status": "complete",
+    "issues": []
+  },
+  "source_refs": [
+    "openmaic.course.math.fraction.001",
+    "component_23.attempt.001"
+  ],
+  "supersedes_id": null,
+  "idempotency_key": "unit.math.fraction.20260813.001:component_23:attempt_001",
+  "revision": 1,
+  "observed_at": "2026-08-13T08:20:00+08:00",
+  "created_at": "2026-08-13T08:22:00+08:00",
+  "module_id": "component_23",
+  "module_version": "2.1.0",
+  "evidence_events": [
+    {
+      "evidence_id": "evidence.answer.20260813.001",
+      "event_type": "observation",
+      "evidence_kind": "independent_answer",
+      "content": "孩子独立判断 2/3 与 4/6 相等，并写出分子分母同时乘 2。",
+      "occurred_at": "2026-08-13T08:18:00+08:00",
+      "recorded_at": "2026-08-13T08:21:00+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic.mastery_check.question_01"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "prompt_count": 0,
+        "independent": true
+      }
+    },
+    {
+      "evidence_id": "evidence.retelling.20260813.001",
+      "event_type": "observation",
+      "evidence_kind": "retelling",
+      "content": "孩子复述：分子和分母同时乘同一个不为零的数，分数大小不变。",
+      "occurred_at": "2026-08-13T08:19:00+08:00",
+      "recorded_at": "2026-08-13T08:21:30+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "component_23.retelling_prompt.001"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "prompt_count": 0,
+        "independent": true
+      }
+    }
+  ],
+  "information_gaps": [
+    "needs_repeated_validation"
+  ],
+  "suggested_path": "P3",
+  "mastery_level": "L3",
+  "evidence_status": "single_observation"
+}

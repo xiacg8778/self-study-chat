@@ -1,0 +1,14 @@
+{
+  "mastery_level": "L3",
+  "evidence_status": "initial_judgment",
+  "adjudication_evidence_refs": [
+    "evidence-openmaic-cp-01",
+    "evidence-openmaic-cp-02",
+    "evidence-openmaic-cp-03"
+  ],
+  "suggested_path": "P3",
+  "information_gaps": [
+    "需要下一学习日复测"
+  ],
+  "supplemental_evidence": []
+}
