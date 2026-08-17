@@ -1,0 +1,780 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jiwa:schema:openmaic-course:1.1.0",
+  "title": "OpenMAIC Course Package",
+  "description": "OpenMAIC 课件包及其提交给内核的原始证据运输模板；模板不是合法的 LearningUnitResult 实例。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metadata",
+    "target_kp",
+    "chain_position",
+    "explanations",
+    "interactions",
+    "mastery_check",
+    "evidence_callback"
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "target_kp": {
+      "$ref": "#/$defs/target_kp"
+    },
+    "chain_position": {
+      "$ref": "#/$defs/chain_position"
+    },
+    "explanations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/explanation"
+      }
+    },
+    "interactions": {
+      "$ref": "#/$defs/interactions"
+    },
+    "mastery_check": {
+      "$ref": "#/$defs/mastery_check"
+    },
+    "evidence_callback": {
+      "$ref": "#/$defs/evidence_callback"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "chain_id": {
+      "type": "string",
+      "pattern": "^chain-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "kp_id": {
+      "type": "string",
+      "pattern": "^kp-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "date_time_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "level_or_null": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        null
+      ]
+    },
+    "evidence_status_or_null": {
+      "enum": [
+        "单次观察",
+        "初步判断",
+        "重复验证",
+        "已确认",
+        null
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_id",
+        "schema_name",
+        "schema_version",
+        "date",
+        "subject",
+        "grade",
+        "chain_id"
+      ],
+      "properties": {
+        "course_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "schema_name": {
+          "const": "openmaic-course"
+        },
+        "schema_version": {
+          "const": "openmaic-course@1.1.0"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "subject": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "grade": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "chain_id": {
+          "$ref": "#/$defs/chain_id"
+        }
+      }
+    },
+    "target_kp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kp_id",
+        "kp_name",
+        "goal_level"
+      ],
+      "properties": {
+        "kp_id": {
+          "$ref": "#/$defs/kp_id"
+        },
+        "kp_name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "goal_level": {
+          "enum": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      }
+    },
+    "kp_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kp_id",
+        "kp_name"
+      ],
+      "properties": {
+        "kp_id": {
+          "$ref": "#/$defs/kp_id"
+        },
+        "kp_name": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "prerequisite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kp_id",
+        "kp_name",
+        "level",
+        "evidence_status",
+        "evidence_note"
+      ],
+      "properties": {
+        "kp_id": {
+          "$ref": "#/$defs/kp_id"
+        },
+        "kp_name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "level": {
+          "$ref": "#/$defs/level_or_null"
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/evidence_status_or_null"
+        },
+        "evidence_note": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_status": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_status": {
+                "enum": [
+                  "单次观察",
+                  "初步判断",
+                  "重复验证",
+                  "已确认"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "chain_position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prerequisite",
+        "current",
+        "next"
+      ],
+      "properties": {
+        "prerequisite": {
+          "$ref": "#/$defs/prerequisite"
+        },
+        "current": {
+          "$ref": "#/$defs/kp_reference"
+        },
+        "next": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/kp_reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "steps",
+        "example",
+        "retell_prompt"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "example",
+            "diagram",
+            "analogy",
+            "step_questioning",
+            "demonstration",
+            "do_first",
+            "counter_example",
+            "interactive_demo"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "example": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "retell_prompt": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "answer_reference"
+      ],
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "answer_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "interactions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questions",
+        "hints",
+        "practice"
+      ],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "hints": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "practice": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/practice"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_id",
+        "position",
+        "question_type",
+        "question",
+        "answer_reference"
+      ],
+      "properties": {
+        "checkpoint_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "position": {
+          "enum": [
+            "after_explanation",
+            "key_step",
+            "end_kp"
+          ]
+        },
+        "question_type": {
+          "enum": [
+            "retell",
+            "basic",
+            "thinking"
+          ]
+        },
+        "question": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "answer_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "mastery_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoints",
+        "question_types",
+        "evidence_fields"
+      ],
+      "properties": {
+        "checkpoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/checkpoint"
+          }
+        },
+        "question_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "retell",
+              "basic",
+              "thinking"
+            ]
+          }
+        },
+        "evidence_fields": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "answer_quote",
+              "retell_points",
+              "hint_count",
+              "independent"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "answer_quote"
+              }
+            },
+            {
+              "contains": {
+                "const": "retell_points"
+              }
+            },
+            {
+              "contains": {
+                "const": "hint_count"
+              }
+            },
+            {
+              "contains": {
+                "const": "independent"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "issues"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unverified",
+            "invalid"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      }
+    },
+    "mastery_check_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "checkpoint_id",
+        "answer_quote",
+        "retell_points",
+        "hint_count",
+        "independent",
+        "occurred_at",
+        "recorded_at",
+        "data_quality",
+        "source_refs"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "checkpoint_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "answer_quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retell_points": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hint_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data_quality": {
+          "$ref": "#/$defs/data_quality"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      }
+    },
+    "completion_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "started_at",
+        "finished_at",
+        "duration_seconds",
+        "completed"
+      ],
+      "properties": {
+        "started_at": {
+          "$ref": "#/$defs/date_time_or_null"
+        },
+        "finished_at": {
+          "$ref": "#/$defs/date_time_or_null"
+        },
+        "duration_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "completed": {
+                "const": true
+              }
+            },
+            "required": [
+              "completed"
+            ]
+          },
+          "then": {
+            "properties": {
+              "started_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "duration_seconds": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "callback_payload_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "module_id",
+        "module_version",
+        "schema_name",
+        "schema_version",
+        "result_id",
+        "assessment_type",
+        "learner_id",
+        "day_id",
+        "unit_id",
+        "session_id",
+        "activity_id",
+        "evidence_id",
+        "occurred_at",
+        "recorded_at",
+        "status",
+        "data_quality",
+        "source_refs",
+        "idempotency_key",
+        "supersedes_id",
+        "revision",
+        "course_id",
+        "chain_id",
+        "kp_id",
+        "learning_object_id",
+        "completion",
+        "mastery_check",
+        "information_gaps"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "C2.1"
+        },
+        "module_id": {
+          "const": "openmaic_runtime"
+        },
+        "module_version": {
+          "const": "1.1.0"
+        },
+        "schema_name": {
+          "const": "learning-unit-result"
+        },
+        "schema_version": {
+          "const": "learning-unit-result@1.0.0"
+        },
+        "result_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "assessment_type": {
+          "const": "knowledge"
+        },
+        "learner_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "day_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "session_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "activity_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "occurred_at": {
+          "$ref": "#/$defs/date_time_or_null"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/date_time_or_null"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "candidate"
+          ]
+        },
+        "data_quality": {
+          "$ref": "#/$defs/data_quality"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "supersedes_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "course_id": {
+          "$ref": "#/$defs/reference_id"
+        },
+        "chain_id": {
+          "$ref": "#/$defs/chain_id"
+        },
+        "kp_id": {
+          "$ref": "#/$defs/kp_id"
+        },
+        "learning_object_id": {
+          "$ref": "#/$defs/kp_id"
+        },
+        "completion": {
+          "$ref": "#/$defs/completion_data"
+        },
+        "mastery_check": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mastery_check_evidence"
+          }
+        },
+        "information_gaps": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "occurred_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence_callback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "payload_template",
+        "note"
+      ],
+      "properties": {
+        "target": {
+          "const": "kernel"
+        },
+        "payload_template": {
+          "$ref": "#/$defs/callback_payload_template"
+        },
+        "note": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    }
+  }
+}

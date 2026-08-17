@@ -1,0 +1,84 @@
+{
+  "contract_version": "C2.1",
+  "schema_name": "learning-unit-result",
+  "schema_version": "learning-unit-result@1.0.0",
+  "result_id": "lur.habit.20260813.001",
+  "unit_id": "unit.habit.start_reading.20260813.001",
+  "learner_id": "learner.child_a",
+  "learning_object_id": "habit.start_reading_after_dinner",
+  "assessment_type": "habit",
+  "status": "candidate",
+  "data_quality": {
+    "status": "complete",
+    "issues": []
+  },
+  "source_refs": [
+    "family_observation.20260813.001",
+    "component_35.check_in.001"
+  ],
+  "supersedes_id": null,
+  "idempotency_key": "unit.habit.start_reading.20260813.001:component_35:check_in_001",
+  "revision": 1,
+  "observed_at": "2026-08-13T19:12:00+08:00",
+  "created_at": "2026-08-13T19:14:00+08:00",
+  "module_id": "component_35",
+  "module_version": "2.1.0",
+  "evidence_events": [
+    {
+      "evidence_id": "evidence.habit_start.20260813.001",
+      "event_type": "observation",
+      "evidence_kind": "habit_start",
+      "content": "晚饭后提醒一次，孩子在两分钟内拿书并开始阅读。",
+      "occurred_at": "2026-08-13T19:00:00+08:00",
+      "recorded_at": "2026-08-13T19:07:00+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "family_observation.20260813.001"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "prompt_count": 1,
+        "start_latency_seconds": 110
+      }
+    },
+    {
+      "evidence_id": "evidence.habit_finish.20260813.001",
+      "event_type": "observation",
+      "evidence_kind": "habit_completion",
+      "content": "孩子持续阅读十分钟，并自行把书签放回本次结束页。",
+      "occurred_at": "2026-08-13T19:12:00+08:00",
+      "recorded_at": "2026-08-13T19:13:00+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "component_35.check_in.001"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "duration_minutes": 10,
+        "completed": true
+      }
+    }
+  ],
+  "information_gaps": [],
+  "suggested_path": null,
+  "process_state": {
+    "stage": "daily_execution",
+    "status": "completed",
+    "evidence_refs": [
+      "evidence.habit_start.20260813.001",
+      "evidence.habit_finish.20260813.001"
+    ],
+    "metrics": {
+      "prompt_count": 1,
+      "duration_minutes": 10
+    }
+  }
+}

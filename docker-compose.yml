@@ -1,0 +1,17 @@
+services:
+  self-study-chat:
+    build:
+      context: ./app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./app/.env
+    environment:
+      PORT: "3000"
+      LEARNING_DATA_DIR: /data/learning
+    volumes:
+      - self-study-data:/data
+
+volumes:
+  self-study-data:

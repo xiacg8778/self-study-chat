@@ -1,0 +1,94 @@
+{
+  "contract_version": "C2.1",
+  "module_id": "openmaic_runtime",
+  "module_version": "1.1.0",
+  "schema_name": "learning-unit-result",
+  "schema_version": "learning-unit-result@1.0.0",
+  "result_id": "result-openmaic-001",
+  "assessment_type": "knowledge",
+  "learner_id": "learner-anon-001",
+  "day_id": "day-2026-08-13",
+  "unit_id": "unit-fractions-001",
+  "session_id": "session-openmaic-001",
+  "activity_id": "activity-openmaic-001",
+  "evidence_id": "evidence-openmaic-001",
+  "occurred_at": "2026-08-13T10:08:00+08:00",
+  "recorded_at": "2026-08-13T10:08:05+08:00",
+  "status": "candidate",
+  "data_quality": {
+    "status": "complete",
+    "issues": []
+  },
+  "source_refs": [
+    "course:course-20260813-kp-6cb31f52"
+  ],
+  "idempotency_key": "openmaic:session-openmaic-001:activity-openmaic-001:attempt-1",
+  "supersedes_id": null,
+  "revision": 1,
+  "course_id": "course-20260813-kp-6cb31f52",
+  "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+  "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+  "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+  "completion": {
+    "started_at": "2026-08-13T10:00:00+08:00",
+    "finished_at": "2026-08-13T10:08:00+08:00",
+    "duration_seconds": 480,
+    "completed": true
+  },
+  "mastery_check": [
+    {
+      "evidence_id": "evidence-openmaic-cp-01",
+      "checkpoint_id": "cp-01",
+      "answer_quote": null,
+      "retell_points": "分母表示平均份数，所以分母不变",
+      "hint_count": 1,
+      "independent": false,
+      "occurred_at": "2026-08-13T10:04:00+08:00",
+      "recorded_at": "2026-08-13T10:04:02+08:00",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-01"
+      ]
+    },
+    {
+      "evidence_id": "evidence-openmaic-cp-02",
+      "checkpoint_id": "cp-02",
+      "answer_quote": "先确认两个分数的分母相同",
+      "retell_points": null,
+      "hint_count": 0,
+      "independent": true,
+      "occurred_at": "2026-08-13T10:05:30+08:00",
+      "recorded_at": "2026-08-13T10:05:31+08:00",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-02"
+      ]
+    },
+    {
+      "evidence_id": "evidence-openmaic-cp-03",
+      "checkpoint_id": "cp-03",
+      "answer_quote": "7/9",
+      "retell_points": null,
+      "hint_count": 0,
+      "independent": true,
+      "occurred_at": "2026-08-13T10:07:00+08:00",
+      "recorded_at": "2026-08-13T10:07:01+08:00",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-03"
+      ]
+    }
+  ],
+  "information_gaps": [
+    "尚需跨日复测"
+  ]
+}

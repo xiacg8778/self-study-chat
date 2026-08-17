@@ -1,0 +1,58 @@
+{
+  "contract_version": "C2.1",
+  "schema_name": "runtime-contract",
+  "schema_version": "runtime-contract@1.0.0",
+  "schemas": {
+    "learning_unit_result": "schemas/learning-unit-result.schema.json",
+    "openmaic_course": "schemas/openmaic-course.schema.json"
+  },
+  "assessment_types": {
+    "knowledge": {
+      "uses_mastery_level": true,
+      "requires": ["mastery_level", "evidence_status"],
+      "forbids": ["process_state"]
+    },
+    "writing": {
+      "uses_mastery_level": false,
+      "requires": ["process_state"],
+      "forbids": ["mastery_level", "evidence_status"]
+    },
+    "habit": {
+      "uses_mastery_level": false,
+      "requires": ["process_state"],
+      "forbids": ["mastery_level", "evidence_status"]
+    },
+    "reading_process": {
+      "uses_mastery_level": false,
+      "requires": ["process_state"],
+      "forbids": ["mastery_level", "evidence_status"]
+    }
+  },
+  "close_sequence": [
+    "collect_evidence",
+    "append_evidence",
+    "project_snapshot",
+    "prepare_analysis_summary",
+    "issue_decision_envelope",
+    "finalize_reports"
+  ],
+  "routes": {
+    "knowledge_completion": ["kernel", "component_23_if_evidence_gap", "component_24"],
+    "process_completion": ["kernel", "paradigm_adapter", "component_24"],
+    "openmaic_completion": ["kernel", "component_37", "component_23_if_evidence_gap", "component_24"],
+    "wrong_answer_analysis": {
+      "mode_a": ["kernel", "component_30", "component_24"],
+      "mode_b": ["component_30"]
+    },
+    "structure_test_request": ["component_25", "kernel", "component_23", "component_24"],
+    "stage_assessment_external_evidence": ["component_26", "kernel", "component_24"]
+  },
+  "decision_envelope": {
+    "owner": "kernel",
+    "required_fields": ["envelope_id", "unit_id", "assessment_type"]
+  },
+  "report_reference": {
+    "required_field": "source_envelope_id",
+    "must_equal": "decision_envelope.envelope_id"
+  }
+}

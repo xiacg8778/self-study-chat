@@ -1,0 +1,168 @@
+{
+  "contract_version": "C2.1",
+  "schema_name": "learning-unit-result",
+  "schema_version": "learning-unit-result@1.0.0",
+  "result_id": "result-openmaic-001",
+  "unit_id": "unit-fractions-001",
+  "learner_id": "learner-anon-001",
+  "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+  "assessment_type": "knowledge",
+  "status": "candidate",
+  "data_quality": {
+    "status": "complete",
+    "issues": []
+  },
+  "source_refs": [
+    "course:course-20260813-kp-6cb31f52"
+  ],
+  "supersedes_id": null,
+  "idempotency_key": "openmaic:session-openmaic-001:activity-openmaic-001:attempt-1",
+  "revision": 1,
+  "observed_at": "2026-08-13T10:08:00+08:00",
+  "created_at": "2026-08-13T10:08:05+08:00",
+  "module_id": "openmaic_runtime",
+  "module_version": "1.1.0",
+  "evidence_events": [
+    {
+      "evidence_id": "evidence-openmaic-001",
+      "event_type": "observation",
+      "evidence_kind": "openmaic_session",
+      "content": "OpenMAIC session completed=true; duration_seconds=480",
+      "occurred_at": "2026-08-13T10:08:00+08:00",
+      "recorded_at": "2026-08-13T10:08:05+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "course:course-20260813-kp-6cb31f52"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "day_id": "day-2026-08-13",
+        "session_id": "session-openmaic-001",
+        "activity_id": "activity-openmaic-001",
+        "course_id": "course-20260813-kp-6cb31f52",
+        "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+        "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "completion": {
+          "started_at": "2026-08-13T10:00:00+08:00",
+          "finished_at": "2026-08-13T10:08:00+08:00",
+          "duration_seconds": 480,
+          "completed": true
+        },
+        "kernel_adjudication": {
+          "evidence_refs": [
+            "evidence-openmaic-cp-01",
+            "evidence-openmaic-cp-02",
+            "evidence-openmaic-cp-03"
+          ]
+        }
+      }
+    },
+    {
+      "evidence_id": "evidence-openmaic-cp-01",
+      "event_type": "observation",
+      "evidence_kind": "mastery_check",
+      "content": "{\"answer_quote\":null,\"retell_points\":\"分母表示平均份数，所以分母不变\"}",
+      "occurred_at": "2026-08-13T10:04:00+08:00",
+      "recorded_at": "2026-08-13T10:04:02+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-01"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "day_id": "day-2026-08-13",
+        "session_id": "session-openmaic-001",
+        "activity_id": "activity-openmaic-001",
+        "course_id": "course-20260813-kp-6cb31f52",
+        "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+        "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "parent_evidence_id": "evidence-openmaic-001",
+        "checkpoint_id": "cp-01",
+        "answer_quote": null,
+        "retell_points": "分母表示平均份数，所以分母不变",
+        "hint_count": 1,
+        "independent": false
+      }
+    },
+    {
+      "evidence_id": "evidence-openmaic-cp-02",
+      "event_type": "observation",
+      "evidence_kind": "mastery_check",
+      "content": "{\"answer_quote\":\"先确认两个分数的分母相同\",\"retell_points\":null}",
+      "occurred_at": "2026-08-13T10:05:30+08:00",
+      "recorded_at": "2026-08-13T10:05:31+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-02"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "day_id": "day-2026-08-13",
+        "session_id": "session-openmaic-001",
+        "activity_id": "activity-openmaic-001",
+        "course_id": "course-20260813-kp-6cb31f52",
+        "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+        "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "parent_evidence_id": "evidence-openmaic-001",
+        "checkpoint_id": "cp-02",
+        "answer_quote": "先确认两个分数的分母相同",
+        "retell_points": null,
+        "hint_count": 0,
+        "independent": true
+      }
+    },
+    {
+      "evidence_id": "evidence-openmaic-cp-03",
+      "event_type": "observation",
+      "evidence_kind": "mastery_check",
+      "content": "{\"answer_quote\":\"7/9\",\"retell_points\":null}",
+      "occurred_at": "2026-08-13T10:07:00+08:00",
+      "recorded_at": "2026-08-13T10:07:01+08:00",
+      "status": "candidate",
+      "data_quality": {
+        "status": "complete",
+        "issues": []
+      },
+      "source_refs": [
+        "openmaic:checkpoint:cp-03"
+      ],
+      "supersedes_id": null,
+      "context": {
+        "day_id": "day-2026-08-13",
+        "session_id": "session-openmaic-001",
+        "activity_id": "activity-openmaic-001",
+        "course_id": "course-20260813-kp-6cb31f52",
+        "chain_id": "chain-0d54d96e-bf3d-47d5-aec4-946229befc70",
+        "kp_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "learning_object_id": "kp-6cb31f52-bb19-4ed8-a1f1-9f745dd13e58",
+        "parent_evidence_id": "evidence-openmaic-001",
+        "checkpoint_id": "cp-03",
+        "answer_quote": "7/9",
+        "retell_points": null,
+        "hint_count": 0,
+        "independent": true
+      }
+    }
+  ],
+  "information_gaps": [
+    "需要下一学习日复测"
+  ],
+  "mastery_level": "L3",
+  "evidence_status": "initial_judgment",
+  "suggested_path": "P3"
+}

@@ -9,6 +9,9 @@ app/dist/
 *.tsbuildinfo
 app/vite.config.js
 app/vite.config.d.ts
+app/.tsbuild/
+app/server/*.js
+app/server/*.d.ts
 
 # 环境变量（密钥不入库）
 .env

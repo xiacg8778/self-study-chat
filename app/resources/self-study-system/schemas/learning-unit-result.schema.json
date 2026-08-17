@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/jiwa/learning-unit-result.schema.json",
+  "title": "LearningUnitResult@1.0.0",
+  "description": "自学系统 C2.1 学习单元候选结果的统一机器契约。结果由组件产生、由组件24权威登记，并由内核据此生成唯一决策信封。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "schema_name",
+    "schema_version",
+    "result_id",
+    "unit_id",
+    "learner_id",
+    "learning_object_id",
+    "assessment_type",
+    "status",
+    "data_quality",
+    "source_refs",
+    "supersedes_id",
+    "idempotency_key",
+    "revision",
+    "observed_at",
+    "created_at",
+    "module_id",
+    "module_version",
+    "evidence_events",
+    "information_gaps"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "C2.1"
+    },
+    "schema_name": {
+      "const": "learning-unit-result"
+    },
+    "schema_version": {
+      "const": "learning-unit-result@1.0.0"
+    },
+    "result_id": {
+      "$ref": "#/$defs/id"
+    },
+    "unit_id": {
+      "$ref": "#/$defs/id"
+    },
+    "learner_id": {
+      "$ref": "#/$defs/id"
+    },
+    "learning_object_id": {
+      "$ref": "#/$defs/id"
+    },
+    "assessment_type": {
+      "enum": [
+        "knowledge",
+        "writing",
+        "habit",
+        "reading_process"
+      ]
+    },
+    "status": {
+      "$ref": "#/$defs/lifecycle_status"
+    },
+    "data_quality": {
+      "$ref": "#/$defs/data_quality"
+    },
+    "source_refs": {
+      "$ref": "#/$defs/source_refs"
+    },
+    "supersedes_id": {
+      "$ref": "#/$defs/nullable_id"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "module_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "module_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "evidence_events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence_event"
+      }
+    },
+    "information_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "suggested_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        null
+      ]
+    },
+    "mastery_level": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "暂无法判断"
+      ]
+    },
+    "evidence_status": {
+      "enum": [
+        "single_observation",
+        "initial_judgment",
+        "repeated_validation",
+        "confirmed",
+        "insufficient"
+      ]
+    },
+    "process_state": {
+      "$ref": "#/$defs/process_state"
+    }
+  },
+  "oneOf": [
+    {
+      "title": "Knowledge assessment",
+      "properties": {
+        "assessment_type": {
+          "const": "knowledge"
+        }
+      },
+      "required": [
+        "mastery_level",
+        "evidence_status"
+      ],
+      "not": {
+        "required": [
+          "process_state"
+        ]
+      }
+    },
+    {
+      "title": "Writing process assessment",
+      "$ref": "#/$defs/process_result_writing"
+    },
+    {
+      "title": "Habit process assessment",
+      "$ref": "#/$defs/process_result_habit"
+    },
+    {
+      "title": "Reading process assessment",
+      "$ref": "#/$defs/process_result_reading"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "nullable_id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lifecycle_status": {
+      "enum": [
+        "draft",
+        "candidate",
+        "accepted",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "issues"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unverified",
+            "invalid"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "uniqueItems": true
+    },
+    "evidence_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "event_type",
+        "evidence_kind",
+        "content",
+        "occurred_at",
+        "recorded_at",
+        "status",
+        "data_quality",
+        "source_refs",
+        "supersedes_id"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event_type": {
+          "enum": [
+            "observation",
+            "correction"
+          ]
+        },
+        "evidence_kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "$ref": "#/$defs/lifecycle_status"
+        },
+        "data_quality": {
+          "$ref": "#/$defs/data_quality"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/source_refs"
+        },
+        "supersedes_id": {
+          "$ref": "#/$defs/nullable_id"
+        },
+        "context": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "correction"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "supersedes_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "process_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "process_result_base": {
+      "required": [
+        "process_state"
+      ],
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "mastery_level"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "evidence_status"
+            ]
+          }
+        }
+      ]
+    },
+    "process_result_writing": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/process_result_base"
+        },
+        {
+          "properties": {
+            "assessment_type": {
+              "const": "writing"
+            }
+          }
+        }
+      ]
+    },
+    "process_result_habit": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/process_result_base"
+        },
+        {
+          "properties": {
+            "assessment_type": {
+              "const": "habit"
+            }
+          }
+        }
+      ]
+    },
+    "process_result_reading": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/process_result_base"
+        },
+        {
+          "properties": {
+            "assessment_type": {
+              "const": "reading_process"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
